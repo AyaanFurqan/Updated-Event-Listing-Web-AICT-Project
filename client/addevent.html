@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Add Event - Eventify</title>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-gray-100 px-6 py-4">
+
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+
+            <!-- Logo -->
+            <h1 class="text-2xl font-bold">
+                Event<span class="text-purple-600">ify</span>
+            </h1>
+
+            <!-- Back to Home -->
+            <a href="index.html"
+                class="text-gray-600 hover:text-purple-600 font-medium">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main Section -->
+    <main class="px-6 py-12">
+
+        <div class="max-w-2xl mx-auto">
+
+            <!-- Page Heading -->
+            <div class="text-center mb-10">
+
+                <p class="text-sm font-semibold uppercase tracking-wider text-purple-600">
+                    Share Your Experience
+                </p>
+
+                <h2 class="text-3xl font-bold text-gray-900 mt-3">
+                    Create a New Event
+                </h2>
+
+                <p class="text-gray-500 mt-3">
+                    Fill in the details below to share your event with everyone.
+                </p>
+
+            </div>
+
+
+            <!-- Event Form -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-gray-100">
+
+                <form id="eventForm"
+                    onsubmit="submitEventForm(event)"
+                    class="space-y-6">
+
+                    <!-- Event Title -->
+                    <div>
+
+                        <label for="title" class="block text-sm font-semibold mb-2">
+                            Event Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="e.g. Web Development Workshop"
+                            required
+                            class="w-full border border-gray-200 rounded-lg px-4 py-3 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                        >
+
+                    </div>
+
+
+                    <!-- Event Category -->
+                    <div>
+
+                        <label for="category" class="block text-sm font-semibold mb-2">
+                            Event Category
+                        </label>
+
+                        <select
+                            id="category"
+                            name="category"
+                            required
+                            class="w-full border border-gray-200 rounded-lg px-4 py-3 bg-white outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                        >
+
+                            <option value="">Select a category</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Conference">Conference</option>
+                            <option value="Seminar">Seminar</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Event Date -->
+                    <div>
+
+                        <label for="date" class="block text-sm font-semibold mb-2">
+                            Event Date and Time
+                        </label>
+
+                        <input
+                            type="datetime-local"
+                            id="date"
+                            name="date"
+                            required
+                            class="w-full border border-gray-200 rounded-lg px-4 py-3 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                        >
+
+                    </div>
+
+
+                    <!-- Event Location -->
+                    <div>
+
+                        <label for="location" class="block text-sm font-semibold mb-2">
+                            Event Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="e.g. University Auditorium"
+                            required
+                            class="w-full border border-gray-200 rounded-lg px-4 py-3 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                        >
+
+                    </div>
+
+
+                    <!-- Event Image -->
+                    <div>
+
+                        <label for="image" class="block text-sm font-semibold mb-2">
+                            Event Image URL
+                            <span class="text-gray-400 font-normal">(Optional)</span>
+                        </label>
+
+                        <input
+                            type="url"
+                            id="image"
+                            name="image"
+                            placeholder="https://example.com/image.jpg"
+                            class="w-full border border-gray-200 rounded-lg px-4 py-3 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                        >
+
+                    </div>
+
+
+                    <!-- Event Description -->
+                    <div>
+
+                        <label for="description" class="block text-sm font-semibold mb-2">
+                            Event Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="5"
+                            placeholder="Write something about your event..."
+                            required
+                            class="w-full border border-gray-200 rounded-lg px-4 py-3 outline-none resize-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+
+                        <button
+                            type="submit"
+                            class="flex-1 bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition"
+                        >
+                            Submit Event →
+                        </button>
+
+                        <a
+                            href="index.html"
+                            class="flex-1 text-center border border-gray-200 py-3 rounded-lg font-semibold text-gray-700 hover:bg-gray-50 transition"
+                        >
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
